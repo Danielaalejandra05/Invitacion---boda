@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Crónico de Nuestro Amor - ¡Nos Casamos!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Paleta de colores rústica basada en tus imágenes de inspiración */
+        :root {
+            --bg-papel: #f4ebd9;       /* Beige claro / pergamino de fondo */
+            --texto-prensa: #2c201a;   /* Marrón chocolate ultra oscuro (tinta del diario) */
+            --marron-acento: #5c3214;  /* Marrón tabaco profundo rústico */
+            --ocre: #a05a32;           /* Tono ocre / tierra otoñal */
+            --cafe-leche: #cfa883;     /* Tono café con leche claro */
+            --blanco-prensa: #ffffff;  /* Blanco limpio para las cajas de los clasificados */
+        }
+
+        /* CONFIGURACIÓN DE ANIMACIONES */
+        @keyframes unfoldPaper {
+            0% { opacity: 0; transform: scaleY(0.3) translateY(40px); }
+            100% { opacity: 1; transform: scaleY(1) translateY(0); }
+        }
+
+        @keyframes slideHeadline {
+            from { opacity: 0; transform: scale(0.95) translateY(-15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes blinkCursor {
+            from, to { border-color: transparent }
+            50% { border-color: var(--ocre); }
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #dfd0b8; 
+            color: var(--texto-prensa);
+            font-family: 'Special Elite', Courier, monospace; /* Tipografía estilo máquina de escribir */
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Ajuste adaptativo del espaciado externo en PC */
+        @media (min-width: 768px) {
+            body {
+                padding: 25px 20px;
+            }
+        }
+
+        /* Contenedor de la hoja de diario con animación de despliegue */
+        .periodico-container {
+            background-color: var(--bg-papel);
+            max-width: 850px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(44,32,26,0.3);
+            border: 1px solid #dcd0b9;
+            transform-origin: top center;
+            animation: unfoldPaper 1s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+        }
+
+        @media (min-width: 768px) {
+            .periodico-container {
+                padding: 35px 30px;
+            }
+        }
+
+        /* Cabecera del Diario */
+        header {
+            text-align: center;
+            border-bottom: 4px double var(--texto-prensa);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            animation: slideHeadline 1s cubic-bezier(0.1, 0.8, 0.3, 1) 0.4s backwards;
+        }
+
+        header .edicion {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0 0 5px 0;
+            color: var(--ocre);
+        }
+
+        @media (min-width: 768px) {
+            header .edicion {
+                font-size: 1.1rem;
+                letter-spacing: 4px;
+            }
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; 
+            font-weight: 700;
+            font-size: calc(1.9rem + 1.8vw); /* Tipografía fluida según la pantalla */
+            text-transform: uppercase;
+            margin: 8px 0;
+            color: var(--texto-prensa);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            display: inline-block;
+            border-right: 3px solid transparent;
+            animation: blinkCursor 0.8s step-end infinite alternate;
+            max-width: 100%;
+        }
+
+        header .fecha-line {
+            border-top: 1px solid var(--texto-prensa);
+            border-bottom: 1px solid var(--texto-prensa);
+            padding: 8px 0;
+            font-style: italic;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            font-family: 'Special Elite', monospace;
+        }
+
+        @media (min-width: 500px) {
+            header .fecha-line {
+                flex-direction: row;
+                justify-content: space-between;
+                font-size: 0.95rem;
+                gap: 0;
+            }
+        }
+
+        /* Columnas del periódico respondiendo al dispositivo */
+        .grid-principal {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-principal {
+                grid-template-columns: 1.1fr 0.9fr;
+            }
+        }
+
+        /* Bloque de Foto con filtros vintage interactivos */
+        .noticia-foto {
+            width: 100%;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+        
+        .noticia-foto:hover {
+            transform: scale(1.015) translateY(-2px);
+        }
+
+        .noticia-foto img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(100%) sepia(20%) contrast(115%);
+            border: 1px solid var(--texto-prensa);
+            transition: filter 0.5s ease, box-shadow 0.5s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .noticia-foto:hover img {
+            filter: grayscale(15%) sepia(5%) contrast(110%);
+            box-shadow: 0 8px 20px rgba(44,32,26,0.15);
+        }
+
+        .noticia-foto .epigrafe {
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-top: 8px;
+            text-align: center;
+            border-bottom: 1px dashed var(--texto-prensa);
+            padding-bottom: 15px;
+        }
+
+        /* Artículos */
+        .articulo {
+            animation: fadeInUp 1s ease-out 0.7s backwards;
+        }
+
+        .articulo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            color: var(--marron-acento);
+            line-height: 1.3;
+        }
+
+        .articulo h2 span.nombres {
+            font-size: 1.25rem;
+            color: var(--ocre);
+            font-family: 'Special Elite', monospace;
+            display: block;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            text-transform: none;
+        }
+
+        .articulo p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        /* Registro Civil */
+        .seccion-civil {
+            border: 1px solid var(--texto-prensa);
+            padding: 15px;
+            background-color: rgba(207, 168, 131, 0.15); 
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .seccion-civil:hover {
+            transform: translateY(-2px);
+            background-color: rgba(207, 168, 131, 0.25);
+        }
+
+        .seccion-civil h3 {
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+            text-transform: uppercase;
+            color: var(--marron-acento);
+            border-bottom: 1px solid var(--texto-prensa);
+            padding-bottom: 5px;
+        }
+
+        /* Vuelta de Haedo */
+        .seccion-celebracion {
+            background-color: var(--marron-acento);
+            color: var(--bg-papel);
+            padding: 25px 20px;
+            text-align: center;
+            border: 2px solid var(--texto-prensa);
+            margin: 10px 0;
+            background-image: linear-gradient(rgba(44, 32, 26, 0.9), rgba(44, 32, 26, 0.9)), url('https://images.unsplash.com/photo-1541123437800-1bb1317badc2?q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s ease, background-image 0.4s ease;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        @media (min-width: 768px) {
+            .seccion-celebracion {
+                grid-column: span 2;
+                padding: 35px 30px;
+                margin: 15px 0;
+            }
+        }
+
+        .seccion-celebracion:hover {
+            transform: translateY(-3px);
+            background-image: linear-gradient(rgba(44, 32, 26, 0.85), rgba(44, 32, 26, 0.85)), url('https://images.unsplash.com/photo-1541123437800-1bb1317badc2?q=80&w=1000');
+            box-shadow: 0 8px 20px rgba(44,32,26,0.2);
+        }
+
+        .seccion-celebracion h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cafe-leche);
+            margin: 0 0 10px 0;
+        }
+
+        @media (min-width: 768px) {
+            .seccion-celebracion h2 { font-size: 2.2rem; }
+        }
+
+        .seccion-celebracion .hora-destacada {
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin: 10px 0;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        @media (min-width: 500px) {
+            .seccion-celebracion .hora-destacada { font-size: 1.3rem; }
+        }
+
+        /* SECCIÓN INFERIOR: CLASIFICADOS EN CUADRÍCULA RESPONSIRE */
+        .clasificados {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px; 
+            border-top: 2px solid var(--texto-prensa);
+            padding-top: 25px;
+            margin-top: 10px;
+            animation: fadeInUp 1.2s ease-out 1.1s backwards;
+        }
+
+        @media (min-width: 680px) {
+            .clasificados {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .clasificados {
+                grid-column: span 2;
+            }
+        }
+
+        /* Cajas de los anuncios simétricas */
+        .bloque-clasificado {
+            background-color: var(--blanco-prensa);
+            border: 1px solid #000000;
+            padding: 30px 20px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+        }
+
+        @media (min-width: 768px) {
+            .bloque-clasificado {
+                padding: 35px 25px;
+            }
+        }
+
+        .bloque-clasificado:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(44,32,26,0.12);
+        }
+
+        /* Títulos con línea negra inferior */
+        .bloque-clasificado h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            text-transform: uppercase;
+            font-size: 1.25rem;
+            color: var(--texto-prensa);
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #000000; 
+            padding-bottom: 12px;
+        }
+
+        .bloque-clasificado p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo del alias para regalos */
+        .alias-box {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--marron-acento);
+            background-color: var(--bg-papel);
+            border: 1px dashed var(--texto-prensa);
+            padding: 10px 5px;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            word-wrap: break-word; /* Evita que el alias se rompa en pantallas muy chicas */
+            transition: background-color 0.3s ease;
+        }
+
+        @media (min-width: 400px) {
+            .alias-box {
+                font-size: 1.15rem;
+                letter-spacing: 1px;
+                padding: 10px;
+            }
+        }
+
+        .bloque-clasificado:hover .alias-box {
+            background-color: #fcf8ee;
+        }
+
+        /* Indicador de pase para el acompañante */
+        .pase-acompanante {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--ocre);
+            text-align: center;
+            border: 1px dashed var(--ocre);
+            padding: 8px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Contenedor del QR */
+        .qr-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .qr-placeholder {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+            border: 4px solid #000000;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .bloque-clasificado:hover .qr-placeholder {
+            transform: scale(1.04);
+        }
+
+        /* Botones del diario digital */
+        .btn-link {
+            display: inline-block;
+            background-color: var(--texto-prensa);
+            color: var(--bg-papel);
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+            text-align: center;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-link:hover {
+            background-color: transparent;
+            color: var(--texto-prensa);
+            border: 1px solid var(--texto-prensa);
+        }
+
+        .btn-civil {
+            background-color: var(--ocre);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            width: auto;
+        }
+
+        .btn-civil:hover {
+            background-color: transparent;
+            color: var(--ocre);
+            border: 1px solid var(--ocre);
+        }
+
+        .texto-espera {
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--marron-acento);
+            text-align: center;
+            margin-top: auto;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="periodico-container">
+        <header>
+            <p class="edicion">¡Edición Especial de Bodas!</p>
+            <h1>El Crónico de Nuestro Amor</h1>
+            <div class="fecha-line">
+                <span>Castelar - Haedo</span>
+                <span><strong>Viernes, 21 de Agosto de 2026</strong></span>
+                <span>Año I — Nº 1</span>
+            </div>
+        </header>
+
+        <div class="grid-principal">
+            
+            <div class="noticia-foto">
+                <img src="https://i.postimg.cc/QdTMz3Gp/Whats-App-Image-2026-06-08-at-12-44-20-PM.jpg" alt="Novios">
+                <p class="epigrafe">De Río de Janeiro al altar: El amor que viaja muy alto da el sí definitivo.</p>
+            </div>
+
+            <div class="articulo">
+                <h2>✒️ Nota de los Editores:<span class="nombres">Ashley Perdomo & Leonardo Pineda</span>¡Nos Casamos!</h2>
+                <p>
+                    Hay momentos en la vida que son verdaderamente inolvidables, y compartirlos con la gente que uno quiere los hace aún más especiales.
+                </p>
+                <p>
+                    Dicen que hay viajes que cambian el rumbo de las cosas para siempre, y miren dónde terminó nuestro camino. Este no es un día más en el calendario. Por eso, los invitamos a armar el bonche con nosotros y ser testigos oficiales del inicio de nuestra mayor aventura.
+                </p>
+
+                <div class="seccion-civil">
+                    <h3>🏛️ El Acto Oficial</h3>
+                    <p>
+                        <strong>Fecha:</strong> Viernes, 21 de Agosto de 2026<br>
+                        <strong>Hora:</strong> 13:30 hs<br>
+                        <strong>Lugar:</strong> Registro Civil Castelar<br>
+                        <strong>Dirección:</strong> Gustavo Bécquer 2694, Castelar
+                    </p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Registro+Civil+Castelar+Gustavo+Becquer+2694" target="_blank" class="btn-link btn-civil">Ver Mapa del Civil</a>
+                </div>
+            </div>
+
+            <div class="seccion-celebracion">
+                <h2>BRINDIS: VUELTA DE HAEDO</h2>
+                <div class="hora-destacada">📅 Viernes, 21 de Agosto de 2026</div>
+                <p>Después de la ceremonia, nos encantaría seguir compartiendo este día con ustedes. Por eso, elegimos reunirnos para brindar y celebrar juntos este momento tan especial.</p>
+                <p>📍 <strong>Av. Rivadavia 16285</strong>, Haedo, Provincia de Buenos Aires.</p>
+                
+                <a href="https://www.google.com/maps/search/?api=1&query=Vuelta+de+Haedo+Av+Rivadavia+16285" target="_blank" class="btn-link" style="background-color: var(--bg-papel); color: var(--texto-prensa);">¿Cómo llegar a la Recepción?</a>
+            </div>
+
+            <div class="clasificados">
+                
+                <!-- Clasificado 1: Paparazzi -->
+                <div class="bloque-clasificado">
+                    <h3>📸 ¡Paparazzi por un día!</h3>
+                    <p>
+                        No queremos perdernos ningún ángulo de este día. Escaneá el QR para subir todas las fotos que saques durante el civil y el almuerzo a nuestro álbum compartido.
+                    </p>
+                    <div class="qr-container">
+                        <div class="qr-placeholder">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https://drive.google.com/drive/folders/11CPGtltidGQecisJzfThMS7FWlsZQ-nU?usp=drive_link" alt="QR Álbum" style="width: 130px; height: 130px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clasificado 2: Confirmación -->
+                <div class="bloque-clasificado">
+                    <h3>📅 Confirmación de Prensa</h3>
+                    <p>
+                       Si te gustaría acompañarnos en <em>Vuelta de Haedo</em>, te pedimos que confirmes tu asistencia previamente.
+                    </p>
+                    <div class="pase-acompanante">🎟️ Invitación válida para 1 persona</div>
+                    <a href="https://wa.me/5491130002754?text=¡Hola!%20Quiero%20confirmar%20mi%20asistencia%20al%20civil%20y%20celebración." target="_blank" class="btn-link">Confirmar por WhatsApp</a>
+                </div>
+
+                <!-- Clasificado 3: Regalos (Agregado de nuevo) -->
+                <div class="bloque-clasificado">
+                    <h3>🎁 Reporte de Regalos</h3>
+                    <p>
+                        Su presencia es nuestro mayor regalo. Pero si desean enviarnos un detalle para nuestra nueva etapa, aquí tienen los datos bancarios:
+                    </p>
+                    <div class="alias-box">
+                        Alias: boda.pineda.perdomo
+                    </div>
+                    <div class="texto-espera" style="font-size: 1rem; color: var(--ocre); margin-top: auto;">¡Muchas gracias por el cariño!</div>
+                </div>
+
+                <!-- Clasificado 4: Etiqueta -->
+                <div class="bloque-clasificado">
+                    <h3>👔 Código de Etiqueta</h3>
+                    <p>
+                        El código es <strong>Semi-Formal</strong>. Queremos verlos bien elegantes y bellos, pero cómodos para disfrutar.
+                    </p>
+                    <div style="text-align: center; font-size: 2.2rem; margin: 10px 0; letter-spacing: 5px;">
+                        💃✨🕺
+                    </div>
+                    <div class="texto-espera" style="font-size: 1rem; color: var(--ocre); margin-top: auto;">¡Saquen su mejor pinta!</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
